@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forest Fire Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        .container {
+            width: 450px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 15px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Forest Fire Prediction</h2>
+
+    <form action="/predict" method="post">
+
+        <label>Temperature (°C)</label>
+        <input type="number" step="any" name="Temperature" required>
+
+        <label>Relative Humidity (RH)</label>
+        <input type="number" step="any" name="RH" required>
+
+        <label>Wind Speed (Ws)</label>
+        <input type="number" step="any" name="Ws" required>
+
+        <label>Rain</label>
+        <input type="number" step="any" name="Rain" required>
+
+        <label>FFMC</label>
+        <input type="number" step="any" name="FFMC" required>
+
+        <label>DMC</label>
+        <input type="number" step="any" name="DMC" required>
+
+        <label>ISI</label>
+        <input type="number" step="any" name="ISI" required>
+
+        <label>Classes</label>
+<select name="Classes" required>
+    <option value="0">0  </option>
+    <option value="1">1 </option>
+</select>
+
+<label>Region</label>
+<select name="Region" required>
+    <option value="0">0 </option>
+    <option value="1">1 </option>
+</select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    <!-- RESULT DISPLAY -->
+    {% if result is not none %}
+        <div class="result">
+            Prediction Result: {{ result }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
